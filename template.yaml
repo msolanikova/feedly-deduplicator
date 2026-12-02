@@ -59,7 +59,7 @@ Resources:
       FunctionName: feedly-deduplicator
       CodeUri: dist/
       Handler: LambdaHandler.lambdaHandler
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       MemorySize: 128
       Timeout: 60
       Environment:
