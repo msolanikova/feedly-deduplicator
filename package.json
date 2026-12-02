@@ -13,7 +13,7 @@
   "dependencies": {
     "@aws-sdk/client-sns": "3.1029.0",
     "@aws-sdk/client-ssm": "3.1029.0",
-    "axios": "1.18.1",
+    "axios": "1.21.1",
     "winston": "3.19.0"
   },
   "devDependencies": {
@@ -27,9 +27,15 @@
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-unused-imports": "^2.0.0",
-    "jest": "30.3.0",
+    "jest": "30.5.2",
     "prettier": "^2.7.1",
     "ts-jest": "29.4.9",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "glob@^10": "^14.0.7",
+    "glob@^13": "^14.0.7",
+    "minimatch@^9": "^11.0.10",
+    "minimatch@^10": "^11.0.10"
   }
 }
