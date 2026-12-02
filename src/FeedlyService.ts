@@ -1,5 +1,5 @@
 import { FeedlyAuth } from './models/FeedlyAuth';
-import axios, { AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosResponse } from 'axios';
 import { FeedlyResponse } from './models/FeedlyResponse';
 import { sendGenericErrorMessage, sendLimitReachedMessage, sendTokenExpirationMessage } from './AwsService';
 import { logger } from './LoggingUtils';
@@ -31,7 +31,8 @@ export class FeedlyService {
         },
       });
       this.logRateLimits(unreadArticlesResponse);
-    } catch (err: any) {
+    } catch (error) {
+      const err = error as AxiosError;
       log.error(`Couldn't retrieve unread articles. Response status: ${err.response?.status}`);
       await this.handleErrorStatuses(err);
 
@@ -61,7 +62,8 @@ export class FeedlyService {
 
       log.info(`All ${articleIds.length} articles were marked as read`);
       this.logRateLimits(markersResponse);
-    } catch (err: any) {
+    } catch (error) {
+      const err = error as AxiosError;
       log.error(`Couldn't mark articles as read. Response status: ${err.response?.status}`);
       await this.handleErrorStatuses(err);
 
@@ -69,7 +71,7 @@ export class FeedlyService {
     }
   }
 
-  private handleErrorStatuses = async (err: any): Promise<void> => {
+  private handleErrorStatuses = async (err: AxiosError): Promise<void> => {
     if (!err.response) {
       await sendGenericErrorMessage(err.message ?? 'Unknown error occurred');
       throw err;
@@ -90,7 +92,7 @@ export class FeedlyService {
     }
   };
 
-  private logRateLimits = (response: AxiosResponse, isError: boolean = false): void => {
+  private logRateLimits = (response: AxiosResponse, isError = false): void => {
     const limitMessage = `X-RateLimit-Limit: ${response?.headers['x-ratelimit-limit']}`;
     const countMessage = `X-RateLimit-Count: ${response?.headers['x-ratelimit-count']}`;
     const resetMessage = `X-RateLimit-Reset: ${response?.headers['x-ratelimit-reset']}`;

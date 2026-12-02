@@ -40,6 +40,9 @@ jobs:
       - name: Run unit tests
         run: npm i && npm test
 
+      - name: Run lint
+        run: npm run lint
+
       - name: Prepare for distribution
         run: npm run dist
 
