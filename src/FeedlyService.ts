@@ -36,6 +36,7 @@ export class FeedlyService {
       log.error(`Couldn't retrieve unread articles. Response status: ${err.response?.status}`);
       await this.handleErrorStatuses(err);
 
+      // eslint-disable-next-line preserve-caught-error -- the Axios error holds the auth header, so keep it out of the thrown error
       throw new Error(err.message);
     }
 
@@ -67,6 +68,7 @@ export class FeedlyService {
       log.error(`Couldn't mark articles as read. Response status: ${err.response?.status}`);
       await this.handleErrorStatuses(err);
 
+      // eslint-disable-next-line preserve-caught-error -- the Axios error holds the auth header, so keep it out of the thrown error
       throw new Error(err.message);
     }
   }

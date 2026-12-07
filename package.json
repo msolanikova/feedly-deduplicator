@@ -5,8 +5,8 @@
   "repository": "https://github.com/msolanikova/feedly-deduplicator",
   "license": "Apache-2.0",
   "scripts": {
-    "lint": "eslint src --ext .ts",
-    "lint-fix": "eslint src --ext .ts --fix",
+    "lint": "eslint src",
+    "lint-fix": "eslint src --fix",
     "dist": "tsc && cp package*.json dist/ && cd dist && npm ci --production",
     "test": "jest --config jest.config.js --cache false"
   },
@@ -17,18 +17,19 @@
     "winston": "3.19.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/aws-lambda": "8.10.161",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
-    "@typescript-eslint/eslint-plugin": "^5.37.0",
-    "@typescript-eslint/parser": "^5.37.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "axios-mock-adapter": "2.1.0",
-    "eslint": "^8.23.1",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-prettier": "^4.2.1",
-    "eslint-plugin-unused-imports": "^2.0.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-unused-imports": "^4.4.1",
     "jest": "30.5.2",
-    "prettier": "^2.7.1",
+    "prettier": "^3.10.2",
     "ts-jest": "29.4.9",
     "typescript": "5.9.3"
   },
